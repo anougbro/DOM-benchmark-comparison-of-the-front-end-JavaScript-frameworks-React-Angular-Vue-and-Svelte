@@ -1,0 +1,71 @@
+<div class="app">
+  <header class="app-header">
+    <h1>Angular <span>To-Do Benchmark</span></h1>
+    <span class="tag">Angular 17 (standalone)</span>
+  </header>
+
+  <section class="panel">
+    <h2>Add a task</h2>
+    <div class="form-row">
+      <input
+        type="text"
+        placeholder="Task name"
+        [(ngModel)]="name"
+        (keydown.enter)="addTask()"
+      />
+      <select [(ngModel)]="priority">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <button class="primary" (click)="addTask()">Add task</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Benchmark controls</h2>
+    <div class="bench-grid">
+      <button (click)="seed(100)">Render 100</button>
+      <button (click)="seed(500)">Render 500</button>
+      <button (click)="seed(1000)">Render 1000</button>
+      <button (click)="bulkUpdate(50)">Update first 50</button>
+      <button class="danger" (click)="bulkDelete(50)">Delete first 50</button>
+      <button class="danger" (click)="clearAll()">Clear all</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Tasks <span class="count-pill">({{ tasks.length }})</span></h2>
+    <p class="empty-note" *ngIf="tasks.length === 0">
+      No tasks yet — add one above or seed the benchmark.
+    </p>
+    <ul class="task-list" *ngIf="tasks.length > 0">
+      <li class="task-row" *ngFor="let task of tasks; trackBy: trackByTaskId">
+        <input type="text" [(ngModel)]="task.name" [name]="'name-' + task.id" />
+        <select class="priority" [ngClass]="task.priority" [(ngModel)]="task.priority" [name]="'priority-' + task.id">
+          <option value="low">low</option>
+          <option value="medium">medium</option>
+          <option value="high">high</option>
+        </select>
+        <button class="danger" (click)="removeTask(task.id)">Delete</button>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>Measured results (most recent first)</h2>
+    <p class="empty-note" *ngIf="results.length === 0">
+      Run a benchmark control above to populate this table.
+    </p>
+    <table class="results" *ngIf="results.length > 0">
+      <thead>
+        <tr><th>Operation</th><th>Items</th><th>Time to paint</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of results">
+          <td>{{ r.label }}</td><td>{{ r.count }}</td><td>{{ r.ms }} ms</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>
